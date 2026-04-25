@@ -1,0 +1,25 @@
+{
+  "configurations": [
+    {
+      "name": "Linux",
+      "compilerPath": "/usr/bin/c++",
+      "cStandard": "c17",
+      "cppStandard": "c++17",
+      "intelliSenseMode": "linux-gcc-x64",
+      "includePath": [
+        "${workspaceFolder}/src",
+        "/home/jcccc/miniconda3/include/python3.10",
+        "/home/jcccc/anaconda3/envs/pytorch/lib/python3.11/site-packages/torch/include"
+      ],
+      "browse": {
+        "path": [
+          "${workspaceFolder}/src",
+          "/home/jcccc/miniconda3/include/python3.10",
+          "/home/jcccc/anaconda3/envs/pytorch/lib/python3.11/site-packages/torch/include"
+        ],
+        "limitSymbolsToIncludedHeaders": true
+      }
+    }
+  ],
+  "version": 4
+}

@@ -1,0 +1,8 @@
+CompileFlags:
+  Add:
+    - -std=c++17
+    - -I/home/jcccc/miniconda3/include/python3.10
+    - -I/home/jcccc/anaconda3/envs/pytorch/lib/python3.11/site-packages/torch/include
+  Remove:
+    - -Werror
+    - -pedantic

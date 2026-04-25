@@ -2,6 +2,7 @@
 #include <pybind11/numpy.h>
 #include <cmath>
 #include <iostream>
+#include <vector>
 
 namespace py = pybind11;
 
@@ -33,7 +34,44 @@ void softmax_regression_epoch_cpp(const float *X, const unsigned char *y,
      */
 
     /// BEGIN YOUR CODE
+    if (batch == 0) {
+        return;
+    }
 
+    for (size_t start = 0; start < m; start += batch) {
+        const size_t batch_size = (start + batch <= m) ? batch : (m - start);
+        std::vector<float> probs(batch_size * k, 0.0f);
+
+        for (size_t i = 0; i < batch_size; ++i) {
+            const float *x_row = X + (start + i) * n;
+            float *prob_row = probs.data() + i * k;
+            float exp_sum = 0.0f;
+
+            for (size_t cls = 0; cls < k; ++cls) {
+                float logit = 0.0f;
+                for (size_t feat = 0; feat < n; ++feat) {
+                    logit += x_row[feat] * theta[feat * k + cls];
+                }
+                prob_row[cls] = std::exp(logit);
+                exp_sum += prob_row[cls];
+            }
+
+            for (size_t cls = 0; cls < k; ++cls) {
+                prob_row[cls] /= exp_sum;
+            }
+            prob_row[y[start + i]] -= 1.0f;
+        }
+
+        for (size_t feat = 0; feat < n; ++feat) {
+            for (size_t cls = 0; cls < k; ++cls) {
+                float grad = 0.0f;
+                for (size_t i = 0; i < batch_size; ++i) {
+                    grad += X[(start + i) * n + feat] * probs[i * k + cls];
+                }
+                theta[feat * k + cls] -= lr * grad / batch_size;
+            }
+        }
+    }
     /// END YOUR CODE
 }
 

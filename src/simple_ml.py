@@ -165,20 +165,16 @@ def nn_epoch(X, y, W1, W2, lr = 0.1, batch=100):
         y_batch = y[i : i + batch]
         batch_size = X_batch.shape[0]
 
-        # One-hot
         Y_onehot = np.zeros((batch_size, num_classes), dtype = np.float32)
         Y_onehot[np.arange(batch_size), y_batch] = 1
 
-        # 前向
         Z1 = X_batch @ W1
         H1 = np.maximum(Z1, 0)
         Z2 = H1 @ W2
 
-        # Softmax
         exp_z2 = np.exp(Z2)
         A2 = exp_z2 / np.sum(exp_z2, axis = 1, keepdims = True)
 
-        # 反向传播
         dy = A2 - Y_onehot
         grad_W2 = (H1.T @ dy) / batch_size
 
@@ -186,7 +182,6 @@ def nn_epoch(X, y, W1, W2, lr = 0.1, batch=100):
         dz1 = dh * (Z1 > 0)
         grad_W1 = (X_batch.T @ dz1) / batch_size
 
-        # 更新
         W1 -= lr * grad_W1
         W2 -= lr * grad_W2
     ### END YOUR CODE

@@ -1,0 +1,19 @@
+[
+  {
+    "directory": "/home/jcccc/hw0",
+    "file": "/home/jcccc/hw0/src/simple_ml_ext.cpp",
+    "arguments": [
+      "/usr/bin/c++",
+      "-O3",
+      "-Wall",
+      "-shared",
+      "-std=c++17",
+      "-fPIC",
+      "-I/home/jcccc/miniconda3/include/python3.10",
+      "-I/home/jcccc/anaconda3/envs/pytorch/lib/python3.11/site-packages/torch/include",
+      "/home/jcccc/hw0/src/simple_ml_ext.cpp",
+      "-o",
+      "/home/jcccc/hw0/src/simple_ml_ext.so"
+    ]
+  }
+]
