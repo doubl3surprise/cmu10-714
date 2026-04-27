@@ -1,0 +1,13 @@
+{
+    "python.defaultInterpreterPath": "/Users/jcccc/miniconda3/envs/dlsys/bin/python",
+    "python.autoComplete.extraPaths": [
+        "${workspaceFolder}",
+        "${workspaceFolder}/python"
+    ],
+    "python.analysis.extraPaths": [
+        "${workspaceFolder}",
+        "${workspaceFolder}/python"
+    ],
+    "python.languageServer": "Pylance",
+    "python.analysis.autoImportCompletions": true
+}
